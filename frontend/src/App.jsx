@@ -7,7 +7,6 @@ import Register from "./pages/Register";
 import AddProduct from "./pages/admin/AddProduct";
 import "./App.css";
 import Contact from "./pages/Contact";
-import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./contexts/AuthProvider";
 
 const router = createBrowserRouter([
@@ -34,9 +33,7 @@ const router = createBrowserRouter([
       {
         path: "/product/add",
         element: (
-          <ProtectedRoute>
             <AddProduct />
-          </ProtectedRoute>
         ),
       },
       {

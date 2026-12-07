@@ -35,14 +35,13 @@
 // const upload = multer({
 //   storage,
 //   fileFilter,
-//   limits: { fileSize: 5 * 1024 * 1024 } // 5MB limit  
+//   limits: { fileSize: 5 * 1024 * 1024 } // 5MB limit
 // });
 
 // export default upload;
 
-
-import multer from 'multer';
-import path from 'path';  
+import multer from "multer";
+import path from "path";
 
 // Memory storage: file stays in RAM as req.file.buffer and is sent to Cloudinary.
 // Nothing is written to the local disk.
@@ -50,21 +49,28 @@ const storage = multer.memoryStorage();
 
 // File filter (Only allow image formats)
 const fileFilter = (req, file, cb) => {
-  const allowedExtensions = /jpeg|jpg|png|webp/;
-  const isExtensionValid = allowedExtensions.test(path.extname(file.originalname).toLowerCase());
+  const allowedExtensions = /jpeg|jpg|png|webp|avif/;
+  const isExtensionValid = allowedExtensions.test(
+    path.extname(file.originalname).toLowerCase()
+  );
   const isMimeValid = allowedExtensions.test(file.mimetype);
 
   if (isExtensionValid && isMimeValid) {
     cb(null, true);
   } else {
-    cb(new Error('Sirf images (jpeg, jpg, png, webp) upload kar sakte hain!'), false);
+    cb(
+      new Error(
+        "Sirf images (jpeg, jpg, png, webp,avif) upload kar sakte hain!"
+      ),
+      false
+    );
   }
 };
 
 const upload = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 } // 5MB limit
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
 });
 
 export default upload;

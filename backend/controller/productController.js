@@ -49,7 +49,7 @@ export async function createProduct(req, res) {
 
     // Upload image buffer to Cloudinary
     uploaded = await uploadToCloudinary(req.file.buffer);
-
+    
     const product = new Product({
       name,
       price: Number(price),
