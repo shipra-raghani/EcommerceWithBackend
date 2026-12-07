@@ -527,3 +527,166 @@
   width: fit-content;
   margin: 20px auto;
 }
+.product-link {
+  text-decoration: none;
+  color: black;
+}
+
+/* Product Details */
+
+.details-page {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+  color: #333;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 15px;
+  color: #777;
+  cursor: pointer;
+  margin-bottom: 30px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  color: #b08d57;
+}
+
+.details-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  background: #fff;
+  padding: 35px;
+  border-radius: 14px;
+}
+
+.details-image {
+  width: 100%;
+  height: 480px;
+  background: #f8f6f2;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.details-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 20px;
+  transition: transform 0.4s ease;
+}
+
+.details-image img:hover {
+  transform: scale(1.05);
+}
+
+.details-content {
+  padding: 20px;
+}
+
+.product-label {
+  color: #b08d57;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.details-content h1 {
+  font-size: 34px;
+  font-weight: 600;
+  margin: 18px 0;
+  color: #292929;
+}
+
+.product-price {
+  font-size: 28px;
+  color: #a17c45;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.details-divider {
+  height: 1px;
+  background: #e8e3dc;
+  margin: 25px 0;
+}
+
+.details-content h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.product-description {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.shop-btn {
+  margin-top: 30px;
+  padding: 14px 30px;
+  background: #b08d57;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.shop-btn:hover {
+  background: #92703f;
+}
+
+.loading {
+  text-align: center;
+  margin: 100px 0;
+  font-size: 18px;
+  color: #777;
+}
+
+.not-found {
+  text-align: center;
+  margin: 100px 20px;
+}
+
+.not-found button {
+  padding: 12px 25px;
+  background: #b08d57;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .details-page {
+    margin: 20px auto;
+  }
+
+  .details-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 15px;
+  }
+
+  .details-image {
+    height: 320px;
+  }
+
+  .details-content {
+    padding: 10px;
+  }
+
+  .details-content h1 {
+    font-size: 26px;
+  }
+}

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import instance from "../axios";
 import "../App.css";
+import { Link } from "react-router-dom";
+
 function Products() {
   const [products, setProducts] = useState([]);
   const [search, setsearch] = useState("");
@@ -142,16 +144,17 @@ function Products() {
 
       <div className="product-container">
         {filteredProduct.map((product) => (
-          <div className="product-card" key={product._id}>
-            <img src={product.image} alt={product.name} />
-
-            <h2>{product.name}</h2>
-
-            <p className="price">₹{product.price}</p>
-
-            <p>{product.description}</p>
-            <button className="cart-btn">Add to Cart</button>
-          </div>
+          <Link to={`/product/${product._id}`} className="product-link">
+            <div className="product-card" key={product._id}>
+              <img src={product.image} alt={product.name} />
+              <h2>{product.name}</h2>
+              <p className="price">₹{product.price}</p>
+              <p>{product.description}</p>
+              <Link to={`/product/${product._id}`} className="product-link">
+                View Details
+              </Link>{" "}
+            </div>
+          </Link>
         ))}
       </div>
     </>
