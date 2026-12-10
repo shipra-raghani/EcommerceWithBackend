@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import instance from "../axios";
-
+import { useAuth } from "../contexts/AuthProvider";
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  console.log("Login location:", location);
+  console.log("Login state:", location.pathname);
+  const { checkAuth } = useAuth();
   const [data, setData] = useState({
     email: "",
     password: "",
@@ -19,10 +23,16 @@ function Login() {
     const response = await instance.post("/auth/login", data);
     console.log(response);
     setLoginSuccess(true);
-    setTimeout(() => {
-      navigate("/home");
-    }, 3000);
+    checkAuth();
+    if (location.search) {
+      navigate(location.search.split("?next=")[1]);
+    } else {
+      navigate("/");
+    }
+    console.log(location.search);
   }
+  // console.log(location.state);
+  // console.log(location.state?.from);
 
   return (
     <>

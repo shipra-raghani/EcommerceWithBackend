@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import React, { use, useEffect, useState } from "react";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import instance from "../axios";
 import "../App.css";
+import { useAuth } from "../contexts/AuthProvider";
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const { isAuth } = useAuth();
   const navigate = useNavigate();
 
+  const location = useLocation();
+  // console.log(location.pathname);
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -36,6 +40,19 @@ const ProductDetails = () => {
     );
   }
 
+  async function handleAddToCart() {
+    try {
+      await instance.get("/auth/me");
+    } catch (error) {
+      if (error.response?.status === 401) {
+        navigate("/login?next=" + location.pathname);
+      } else {
+        console.log(error);
+      }
+    }
+  }
+  // console.log(location.pathname);
+
   return (
     <div className="details-page">
       <button className="back-btn" onClick={() => navigate("/")}>
@@ -59,7 +76,7 @@ const ProductDetails = () => {
           <h3>Description</h3>
           <p className="product-description">{product.description}</p>
 
-          <button className="shop-btn" >
+          <button className="shop-btn" onClick={handleAddToCart}>
             ADD TO PRODUCT{" "}
           </button>
         </div>
