@@ -3,10 +3,18 @@ import { useParams, useNavigate, useLocation } from "react-router-dom";
 import instance from "../axios";
 import "../App.css";
 import { useAuth } from "../contexts/AuthProvider";
+import { useCart } from "../contexts/CartProvider";
 
 const ProductDetails = () => {
   const { id } = useParams();
   const { isAuth } = useAuth();
+  const {
+    addToCart,
+    decreaseQuantity,
+    cart,
+    increaseQuantity,
+    removeFromCart,
+  } = useCart();
   const navigate = useNavigate();
 
   const location = useLocation();
@@ -14,7 +22,6 @@ const ProductDetails = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [successMessage, setSuccessMessage] = useState("");
-
   useEffect(() => {
     const fetchProduct = async () => {
       try {
@@ -40,6 +47,7 @@ const ProductDetails = () => {
       </div>
     );
   }
+  const cartProduct = cart.find((item) => item._id === product?._id);
 
   async function handleAddToCart() {
     try {
@@ -48,7 +56,7 @@ const ProductDetails = () => {
       const response = await instance.post("/cart/add", {
         productId: product._id,
       });
-      console.log(response);
+      addToCart(product);
       setSuccessMessage("Product added to cart successfully!");
 
       setTimeout(() => {
@@ -93,9 +101,38 @@ const ProductDetails = () => {
           <h3>Description</h3>
           <p className="product-description">{product.description}</p>
 
-          <button className="shop-btn" onClick={handleAddToCart}>
-            ADD TO PRODUCT{" "}
-          </button>
+          {cartProduct ? (
+            <div className="quantity">
+              <button
+                onClick={() => {
+                  cartProduct.quantity === 1
+                    ? removeFromCart(product._id)
+                    : decreaseQuantity(product._id);
+                }}
+              >
+                -
+              </button>
+              <p>{cartProduct.quantity}</p>
+              <button
+                onClick={() => {
+                  increaseQuantity(product._id);
+                }}
+              >
+                +
+              </button>
+              <button
+                onClick={() => {
+                  removeFromCart(product._id);
+                }}
+              >
+                🗑️
+              </button>
+            </div>
+          ) : (
+            <button className="shop-btn" onClick={handleAddToCart}>
+              ADD TO CART{" "}
+            </button>
+          )}
         </div>
       </div>
     </div>

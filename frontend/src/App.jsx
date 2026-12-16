@@ -8,6 +8,7 @@ import AddProduct from "./pages/admin/AddProduct";
 import "./App.css";
 import Contact from "./pages/Contact";
 import { AuthProvider } from "./contexts/AuthProvider";
+import { CartProvider } from "./contexts/CartProvider";
 import ProductDetails from "./pages/ProductDetails";
 
 const router = createBrowserRouter([
@@ -55,7 +56,9 @@ function App() {
   return (
     <>
       <AuthProvider>
-        <RouterProvider router={router} />
+        <CartProvider>
+          <RouterProvider router={router} />
+        </CartProvider>
       </AuthProvider>
     </>
   );

@@ -1,8 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthProvider";
+import { useCart } from "../contexts/CartProvider";
 function Header() {
   const { isAuth } = useAuth();
+  const { cart } = useCart();
   return (
     <header className="header">
       <h1 className="logo">
@@ -28,8 +30,14 @@ function Header() {
             )}
           </li>
           <li>
-            <Link to="/" className="cart-icon" aria-label="Shopping cart">
+            <Link
+              to="/"
+              className="cart-icon"
+              aria-label="Shopping cart"
+              id="cartLength"
+            >
               <i className="fa-solid fa-cart-shopping"></i>
+              <p>{cart.length}</p>
             </Link>
           </li>
         </ul>
