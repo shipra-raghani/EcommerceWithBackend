@@ -13,6 +13,7 @@ const ProductDetails = () => {
   // console.log(location.pathname);
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -43,6 +44,16 @@ const ProductDetails = () => {
   async function handleAddToCart() {
     try {
       await instance.get("/auth/me");
+
+      const response = await instance.post("/cart/add", {
+        productId: product._id,
+      });
+      console.log(response);
+      setSuccessMessage("Product added to cart successfully!");
+
+      setTimeout(() => {
+        setSuccessMessage("");
+      }, 3000);
     } catch (error) {
       if (error.response?.status === 401) {
         navigate("/login?next=" + location.pathname);
@@ -55,6 +66,12 @@ const ProductDetails = () => {
 
   return (
     <div className="details-page">
+      {successMessage && (
+        <div className="success-message">
+          <span>✓</span>
+          {successMessage}
+        </div>
+      )}
       <button className="back-btn" onClick={() => navigate("/")}>
         ← Back to Products
       </button>
