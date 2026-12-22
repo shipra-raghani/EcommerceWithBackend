@@ -10,11 +10,18 @@ import Contact from "./pages/Contact";
 import { AuthProvider } from "./contexts/AuthProvider";
 import { CartProvider } from "./contexts/CartProvider";
 import ProductDetails from "./pages/ProductDetails";
+import CartDisplay from "./pages/CartDisplay.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <First />,
+    element: (
+      <AuthProvider>
+        <CartProvider>
+          <First />
+        </CartProvider>
+      </AuthProvider>
+    ),
     children: [
       {
         index: true,
@@ -48,6 +55,10 @@ const router = createBrowserRouter([
         path: "/register",
         element: <Register />,
       },
+      {
+        path: "/cart",
+        element: <CartDisplay />,
+      },
     ],
   },
 ]);
@@ -55,11 +66,7 @@ const router = createBrowserRouter([
 function App() {
   return (
     <>
-      <AuthProvider>
-        <CartProvider>
-          <RouterProvider router={router} />
-        </CartProvider>
-      </AuthProvider>
+      <RouterProvider router={router} />
     </>
   );
 }

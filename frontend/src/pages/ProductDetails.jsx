@@ -1,20 +1,14 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import instance from "../axios";
 import "../App.css";
-import { useAuth } from "../contexts/AuthProvider";
+
 import { useCart } from "../contexts/CartProvider";
 
 const ProductDetails = () => {
   const { id } = useParams();
-  const { isAuth } = useAuth();
-  const {
-    addToCart,
-    decreaseQuantity,
-    cart,
-    increaseQuantity,
-    removeFromCart,
-  } = useCart();
+  const { addToCart, cartItems, updateQuantity, removeItem } = useCart();
+
   const navigate = useNavigate();
 
   const location = useLocation();
@@ -26,6 +20,7 @@ const ProductDetails = () => {
     const fetchProduct = async () => {
       try {
         const response = await instance.get(`/products/${id}`);
+
         setProduct(response.data.product);
       } catch (error) {
         console.error("Error fetching product:", error);
@@ -47,16 +42,16 @@ const ProductDetails = () => {
       </div>
     );
   }
-  const cartProduct = cart.find((item) => item._id === product?._id);
+  const cartProduct = cartItems.find(
+    (item) => item.productId._id === product?._id
+  );
+  console.log(cartProduct);
 
   async function handleAddToCart() {
     try {
       await instance.get("/auth/me");
 
-      const response = await instance.post("/cart/add", {
-        productId: product._id,
-      });
-      addToCart(product);
+      addToCart(product._id);
       setSuccessMessage("Product added to cart successfully!");
 
       setTimeout(() => {
@@ -70,7 +65,7 @@ const ProductDetails = () => {
       }
     }
   }
-  // console.log(location.pathname);
+  console.log(product);
 
   return (
     <div className="details-page">
@@ -106,8 +101,8 @@ const ProductDetails = () => {
               <button
                 onClick={() => {
                   cartProduct.quantity === 1
-                    ? removeFromCart(product._id)
-                    : decreaseQuantity(product._id);
+                    ? removeItem(cartProduct._id)
+                    : updateQuantity(cartProduct, cartProduct.quantity - 1);
                 }}
               >
                 -
@@ -115,14 +110,14 @@ const ProductDetails = () => {
               <p>{cartProduct.quantity}</p>
               <button
                 onClick={() => {
-                  increaseQuantity(product._id);
+                  updateQuantity(cartProduct, cartProduct.quantity + 1);
                 }}
               >
                 +
               </button>
               <button
                 onClick={() => {
-                  removeFromCart(product._id);
+                  removeItem(cartProduct._id);
                 }}
               >
                 🗑️

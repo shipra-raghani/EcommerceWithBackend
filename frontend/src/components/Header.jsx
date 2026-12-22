@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthProvider";
 import { useCart } from "../contexts/CartProvider";
 function Header() {
-  const { isAuth } = useAuth();
-  const { cart } = useCart();
+  const { isAuth, handleLogOut } = useAuth();
+  const { cartItems } = useCart();
+
+  console.log(cartItems);
   return (
     <header className="header">
       <h1 className="logo">
@@ -24,20 +26,22 @@ function Header() {
           </li>
           <li>
             {isAuth ? (
-              <Link to="/">Logout</Link>
+              <button className="logout-btn" onClick={handleLogOut}>
+                Logout
+              </button>
             ) : (
               <Link to="/login">Login</Link>
             )}
           </li>
           <li>
             <Link
-              to="/"
+              to="/cart"
               className="cart-icon"
               aria-label="Shopping cart"
               id="cartLength"
             >
               <i className="fa-solid fa-cart-shopping"></i>
-              <p>{cart.length}</p>
+              <p>{cartItems.length}</p>
             </Link>
           </li>
         </ul>

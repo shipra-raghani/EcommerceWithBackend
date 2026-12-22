@@ -13,12 +13,23 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: [true, "Passwor is required"],
+    required: [true, "Password is required"],
     minlength: [6, "Password must be at least 6 characters"],
   },
   role: {
     type: String,
     enum: ["user", "seller"],
+  },
+  gender: {
+    type: String,
+    enum: ["Male", "Female", "Other"],
+  },
+  address: {
+    type: String,
+    maxlength: [50, "Maximum address length could be 50 characters"],
+  },
+  profilePicture: {
+    type: String,
   },
 });
 

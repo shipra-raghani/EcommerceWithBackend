@@ -5,6 +5,7 @@ import cors from "cors";
 import productRoutes from "./routes/productRoute.js";
 import authRoutes from "./routes/authRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
+import contact from "./routes/contact.js";
 import cookieParser from "cookie-parser";
 
 const app = express();
@@ -17,6 +18,7 @@ await db();
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api/contact", contact);
 
 app.listen(port, () => {
   console.log(`Ecommerce listening on port ${port}`);

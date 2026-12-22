@@ -2,7 +2,7 @@ import User from "../model/userModel.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
-
+import { uploadToCloudinary } from "../config/cloudinary.js";
 const JWT_SECRET = process.env.JWT_SECRET;
 
 const generateToken = (userId, role) => {
@@ -122,5 +122,81 @@ export async function getMe(req, res) {
       .json({ message: "User Logged in", success: true, user: req.user });
   } catch (error) {
     res.status(500).json({ message: error.message, success: false });
+  }
+}
+
+//Delet User
+export async function logoutUser(req, res) {
+  try {
+    res.clearCookie("auth_token", {
+      httpOnly: true,
+      secure: false,
+    });
+    res.status(200).json({
+      success: true,
+      message: "Logged out successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+}
+
+// Get User Profile
+export async function getUser(req, res) {
+  try {
+    const user = await User.findById(req.user.id);
+
+    res.status(200).json({
+      success: true,
+      user: user,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+}
+
+//Update User Profile
+// Update User Profile
+export async function updateUserProfile(req, res) {
+  try {
+    const { name, email, password, role, gender, address } = req.body;
+
+    if (!req.file) {
+      return res.status(422).json({
+        success: false,
+        message: "Upload an image",
+      });
+    }
+
+    const uploadedProfile = await uploadToCloudinary(req.file.buffer);
+
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      {
+        name,
+        email,
+        password,
+        role,
+        gender,
+        address,
+        profilePicture: uploadedProfile.secure_url,
+      },
+      { new: true }
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Profile updated successfully",
+      user,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
   }
 }
