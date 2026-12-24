@@ -12,6 +12,9 @@ import { CartProvider } from "./contexts/CartProvider";
 import ProductDetails from "./pages/ProductDetails";
 import CartDisplay from "./pages/CartDisplay.jsx";
 import Profile from "./pages/Profile.jsx";
+import AdminPanel from "./pages/admin/AdminPanel.jsx";
+import Categories from "./pages/admin/Categories.jsx";
+import Coupans from "./pages/admin/Coupans.jsx";
 
 const router = createBrowserRouter([
   {
@@ -63,6 +66,24 @@ const router = createBrowserRouter([
       {
         path: "/profile",
         element: <Profile />,
+      },
+      {
+        path: "/adminPanel",
+        element: <AdminPanel />,
+        children: [
+          {
+            path: "categories",
+            element: <Categories />,
+          },
+          {
+            path: "coupans",
+            element: <Coupans />,
+          },
+          {
+            path: "products/add",
+            element: <AddProduct />,
+          },
+        ],
       },
     ],
   },

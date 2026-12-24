@@ -190,7 +190,7 @@ export async function updateUserProfile(req, res) {
       new: true,
     });
 
-    return res.status(200).json({
+    return res.status(200).json({ 
       success: true,
       message: "Profile updated successfully",
       user,
