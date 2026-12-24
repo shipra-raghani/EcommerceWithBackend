@@ -159,34 +159,36 @@ export async function getUser(req, res) {
   }
 }
 
-//Update User Profile
 // Update User Profile
 export async function updateUserProfile(req, res) {
   try {
+    let profileImage;
     const { name, email, password, role, gender, address } = req.body;
 
-    if (!req.file) {
-      return res.status(422).json({
-        success: false,
-        message: "Upload an image",
-      });
+    // if (!req.file) {
+    //   return res.status(422).json({
+    //     success: false,
+    //     message: "Upload an image",
+    //   });
+    // }
+    if (req.file) {
+      const uploadedProfile = await uploadToCloudinary(req.file.buffer);
+      profileImage = uploadedProfile.secure_url;
     }
-
-    const uploadedProfile = await uploadToCloudinary(req.file.buffer);
-
-    const user = await User.findByIdAndUpdate(
-      req.user.id,
-      {
-        name,
-        email,
-        password,
-        role,
-        gender,
-        address,
-        profilePicture: uploadedProfile.secure_url,
-      },
-      { new: true }
-    );
+    let updatedData = {
+      name,
+      email,
+      password,
+      role,
+      gender,
+      address,
+    };
+    if (profileImage) {
+      updatedData.profilePicture = profileImage;
+    }
+    const user = await User.findByIdAndUpdate(req.user.id, updatedData, {
+      new: true,
+    });
 
     return res.status(200).json({
       success: true,

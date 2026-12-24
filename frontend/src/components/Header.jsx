@@ -44,6 +44,11 @@ function Header() {
               <p>{cartItems.length}</p>
             </Link>
           </li>
+          <li>
+            <Link to="/profile">
+              <i class="fa-solid fa-user"></i>
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

@@ -11,6 +11,7 @@ import { AuthProvider } from "./contexts/AuthProvider";
 import { CartProvider } from "./contexts/CartProvider";
 import ProductDetails from "./pages/ProductDetails";
 import CartDisplay from "./pages/CartDisplay.jsx";
+import Profile from "./pages/Profile.jsx";
 
 const router = createBrowserRouter([
   {
@@ -58,6 +59,10 @@ const router = createBrowserRouter([
       {
         path: "/cart",
         element: <CartDisplay />,
+      },
+      {
+        path: "/profile",
+        element: <Profile />,
       },
     ],
   },
