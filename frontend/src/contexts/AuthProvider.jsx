@@ -57,6 +57,7 @@ export function AuthProvider({ children }) {
 
       setIsAuth(true);
       setUser(response.data.user);
+      return response.data.user;
     } catch (error) {
       setIsAuth(false);
       setUser(null);

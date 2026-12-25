@@ -35,11 +35,33 @@ import {
   uploadToCloudinary,
   deleteFromCloudinary,
 } from "../config/cloudinary.js";
+import Category from "../model/categoryModel.js";
+function createSlug(name) {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 export async function createProduct(req, res) {
   let uploaded = null;
   try {
-    const { name, price, description } = req.body;
+    const { name, slug, price, discountedPrice, description, category } =
+      req.body;
+
+    if (!name || !price || !category) {
+      return res.status(422).json({
+        success: false,
+        message: "Name, price and category are required",
+      });
+    }
+    if (Number(price) <= 0) {
+      return res.status(422).json({
+        success: false,
+        message: "Enter a valid product price",
+      });
+    }
     if (!req.file) {
       return res.status(422).json({
         success: false,
@@ -50,9 +72,20 @@ export async function createProduct(req, res) {
     // Upload image buffer to Cloudinary
     uploaded = await uploadToCloudinary(req.file.buffer);
 
+    const existingCategory = await Category.findById(category);
+    if (!existingCategory) {
+      return res.status(404).json({
+        success: false,
+        message: "Category not found",
+      });
+    }
+    const productSlug = createSlug(slug || name);
+
     const product = new Product({
       name,
+      slug: productSlug,
       price: Number(price),
+      discountedPrice: Number(discountedPrice),
       description: description || "",
       image: uploaded.secure_url,
       imagePublicId: uploaded.public_id,
@@ -77,7 +110,7 @@ export async function createProduct(req, res) {
 
 export async function getAllProducts(req, res) {
   try {
-    const products = await Product.find();
+    const products = await Product.find().populate("category");
 
     return res.status(200).json({
       success: true,
@@ -96,7 +129,7 @@ export const getProductById = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const product = await Product.findById(id);
+    const product = await Product.findById(id).populate("category");
 
     if (!product) {
       return res.status(404).json({
@@ -116,4 +149,3 @@ export const getProductById = async (req, res) => {
     });
   }
 };
-

@@ -1,17 +1,21 @@
 import mongoose from "mongoose";
 
-const categorySchema = new mongoose.Schema(
-  {
-    name: {
-      type: String,
-      required: true,
-    },
-    description: {
-      type: String,
-    },
+const categorySchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
   },
-
-);
+  slug: {
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
+    lowercase: true,
+  },
+  description: {
+    type: String,
+  },
+});
 
 const Category = mongoose.model("Category", categorySchema);
 

@@ -56,6 +56,8 @@ export async function createUser(req, res) {
       user: savedUser,
     });
   } catch (error) {
+    console.log("REGISTER ERROR:", error);
+
     return res.status(500).json({
       success: false,
       message: error.message,
@@ -190,7 +192,7 @@ export async function updateUserProfile(req, res) {
       new: true,
     });
 
-    return res.status(200).json({ 
+    return res.status(200).json({
       success: true,
       message: "Profile updated successfully",
       user,

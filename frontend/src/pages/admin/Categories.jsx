@@ -4,9 +4,19 @@ import "../../App.css";
 
 function Categories() {
   const [name, setName] = useState("");
+  const [slug, setSlug] = useState("");
   const [description, setDescription] = useState("");
   const [categories, setCategories] = useState([]);
   const [editId, setEditId] = useState(null);
+  const [editingSlug, seteditingSlug] = useState(false);
+
+  function createSlug(value) {
+    return value
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
 
   // Get All Categories
   async function fetchCategories() {
@@ -22,6 +32,22 @@ function Categories() {
     fetchCategories();
   }, []);
 
+  function handleChange(e) {
+    const { name, value } = e.target;
+
+    if (name === "name") {
+      setName(value);
+
+      if (!editingSlug) {
+        setSlug(createSlug(value));
+      }
+    } else if (name === "slug") {
+      setSlug(value);
+      setSlugManuallyEdited(true);
+    } else if (name === "description") {
+      setDescription(value);
+    }
+  }
   // Add and Update Category
   async function handleSubmit(e) {
     e.preventDefault();
@@ -35,24 +61,19 @@ function Categories() {
       } else {
         await instance.post("/admin/categories/add", {
           name,
+          slug,
           description,
         });
       }
 
       setName("");
       setDescription("");
+      setSlug("");
       setEditId(null);
       fetchCategories();
     } catch (error) {
       console.log(error.message);
     }
-  }
-
-  // Edit Category
-  function handleEdit(category) {
-    setName(category.name);
-    setDescription(category.description);
-    setEditId(category._id);
   }
 
   // Delete Category
@@ -66,14 +87,19 @@ function Categories() {
   }
   function handleEdit(category) {
     setName(category.name);
+    seteditingSlug(true);
+    setSlug(category.slug);
     setDescription(category.description);
     setEditId(category._id);
+    seteditingSlug(true);
   }
 
   function handleCancel() {
     setName("");
+    setSlug("");
     setDescription("");
     setEditId(null);
+    setSlugManuallyEdited(false);
   }
 
   return (
@@ -85,15 +111,23 @@ function Categories() {
           type="text"
           placeholder="Enter Category Name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          name="name"
+          onChange={handleChange}
           required
         />
-
         <input
           type="text"
+          name="slug"
+          placeholder="Enter Category Slug"
+          value={slug}
+          onChange={handleChange}
+        />
+        <textarea
+          type="text"
+          name="description"
           placeholder="Enter Description"
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          onChange={handleChange}
         />
 
         <button type="submit">

@@ -1,12 +1,31 @@
 import Category from "../model/categoryModel.js";
+function createSlug(name) {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 export async function addCategory(req, res) {
   try {
-    const { name, description } = req.body;
+    const { name, slug, description } = req.body;
+    const categorySlug = createSlug(slug || name);
+    const existingCategory = await Category.findOne({
+      name: name,
+    });
 
+    if (existingCategory) {
+      return res.status(409).json({
+        success: false,
+        message: "Category  already exists",
+      });
+    }
     const category = new Category({
       name,
+      slug: categorySlug,
       description,
     });
+
     await category.save();
     res.status(201).json({
       success: true,
@@ -23,12 +42,13 @@ export async function addCategory(req, res) {
 
 export async function updateCategory(req, res) {
   try {
-    const { name, description } = req.body;
+    const { name, slug, description } = req.body;
     const actualId = req.params.id;
+    const categorySlug = createSlug(slug || name);
 
     const category = await Category.findByIdAndUpdate(
       actualId,
-      { name, description },
+      { name, slug: categorySlug, description },
       { new: true }
     );
 

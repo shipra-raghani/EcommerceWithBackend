@@ -23,16 +23,17 @@ function Login() {
     const response = await instance.post("/auth/login", data);
     console.log(response);
     setLoginSuccess(true);
-    checkAuth();
-    if (location.search) {
+    const loggedInUser = await checkAuth();
+console.log(loggedInUser)
+    if (loggedInUser.role === "seller") {
+      navigate("/adminPanel");
+    } else if (location.search) {
       navigate(location.search.split("?next=")[1]);
     } else {
       navigate("/");
     }
     console.log(location.search);
   }
-  // console.log(location.state);
-  // console.log(location.state?.from);
 
   return (
     <>
